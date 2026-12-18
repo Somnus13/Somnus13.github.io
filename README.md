@@ -1,5 +1,7 @@
 # Cardputer ADV · FC / NES 固件指南
 
+原项目 [engneer-hamachan/area512](https://github.com/engneer-hamachan/area512)
+
 [在线烧录与下载](https://somnus13.github.io/) · adv-fc-gmt028-05 · 2026-12-18
 
 适用于 ESP32-S3、8 MB Flash 的 Cardputer ADV 和 GMT028-05 V1.1 七针 ILI9341 外屏。断电后按接线说明核对供电和引脚。外屏横向 320×240，游戏居中显示，左右各留 32 像素。GPIO13 留空。
