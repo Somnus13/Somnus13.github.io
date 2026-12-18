@@ -1,36 +1,47 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小纸 Pico · Aura</title>
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body data-page="home">
-  <header class="top"><div class="wrap top-inner">
-    <a class="brand" href="index.html">Aura Reader<small>小纸 Pico</small></a>
-    <nav>
-      <a href="index.html" data-page="home">概览</a>
-      <a href="flash.html" data-page="flash">刷写</a>
-      <a href="fonts.html" data-page="fonts">字体</a>
-      <a href="wallpapers.html" data-page="wallpapers">壁纸</a>
-      <a href="books.html" data-page="books">书籍</a>
-    </nav>
-  </div></header>
-  <main class="wrap">
-    <section class="hero">
-      <p class="kicker">Read Pico · RDP-G01-W</p>
-      <h1>固件、字体、<br>壁纸和书。</h1>
-      <p class="lead">给小纸 Pico 用的静态资源站。浏览器里刷固件，下载字体和锁屏壁纸，上传 TXT / EPUB 看设备会怎么解析。</p>
-    </section>
-    <section class="grid">
-      <a class="card" href="flash.html"><div><h2>刷写固件</h2><p class="muted">Chrome / Edge 用 USB 直刷 ESP32-S3。也会写入内置宋体分区。</p></div><span>打开刷写页 →</span></a>
-      <a class="card" href="fonts.html"><div><h2>字体</h2><p class="muted">目录见 fonts.md。预览子集可直接拉取，完整 TTF 放进 Aura/fonts。</p></div><span>查看字体 →</span></a>
-      <a class="card" href="wallpapers.html"><div><h2>壁纸</h2><p class="muted">目录见 wallpaper.md。预览即原图，拷到 Aura/lock 后随机使用。</p></div><span>下载壁纸 →</span></a>
-      <a class="card" href="books.html"><div><h2>书籍解析</h2><p class="muted">本地识别 TXT 编码和章节、EPUB 封面与目录，不上传服务器。</p></div><span>解析一本书 →</span></a>
-    </section>
-  </main>
-  <footer><div class="wrap">中文名小纸 Pico，英文 Read Pico。本站是静态页，刷写走 Web Serial，资源文件只在你这台电脑上处理。</div></footer>
-  <script src="js/site.js"></script>
-</body>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADV FC | GMT028-05 固件与烧录指南</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(94%,980px);background:#f6f3e9;color:#242623;font:16px/1.8 system-ui,sans-serif}header,footer,.row,section{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}header,footer{padding:22px 0;font:bold 14px monospace}header b{background:#232522;color:white;padding:6px 12px}a{color:inherit;text-underline-offset:4px}section{border-top:2px solid;padding:32px 0;align-items:flex-start}article{flex:1 1 460px;min-width:0}h1,h2,p{margin:0 0 14px}h2{font-size:23px;min-width:26%}i{color:#bc3426;font: bold 18px monospace;margin-right:14px}.hero{padding:5%;background:#222826;color:#faf6e9;border-radius:14px;align-items:center;margin-bottom:35px;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:12px 12px}.hero article{flex:1 1 330px}h1{font:bold clamp(48px,8vw,86px)/1.2 monospace;letter-spacing:-5px}em{color:#ff694d;font-style:normal}svg{width:min(100%,330px);margin:auto;filter:drop-shadow(0 12px #101614)}small{font:14px/1.6 monospace}button,.btn{display:inline-block;background:#c53525;color:white;font:bold 16px system-ui;padding:12px 19px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}button:hover,.btn:hover{background:#a52d20}.row{justify-content:flex-start;margin:16px 0}pre,.file{background:#e9e6db;padding:14px;border-radius:6px;overflow:auto}.file{display:flex;justify-content:space-between;text-decoration:none;margin:8px 0;font-weight:bold;flex-wrap:wrap}.file:hover{background:#dfdbcd}summary{cursor:pointer;font-weight:bold}code,kbd{background:#e6e1d4;padding:3px 6px;border-radius:4px}footer{border-top:2px solid;justify-content:flex-start}strong{color:#ac3225}
+</style>
+<header><b>▦ SOMNUS / 13</b><a href="#sd">SD 卡与示例 ↓</a></header>
+<main><section class="hero"><article><small>CARDPUTER ADV　/　GMT028-05</small><h1>ADV <em>FC</em></h1>
+<p>把游戏装进键盘。内屏选游戏，<br>七针 ILI9341 外屏显示 NES 画面。</p>
+<div class="row"><a class="btn" href="#flash">开始烧录 ↓</a><a href="adv-fc-gmt028-05-full.bin" download>下载完整 BIN</a></div>
+<small>ESP32-S3　·　8 MB FLASH　·　2026.12.18</small></article>
+<svg viewBox="0 0 330 166" role="img" aria-label="红白复古游戏手柄">
+<rect x="2" y="2" width="326" height="162" rx="16" fill="#ac3225"/><rect x="2" y="2" width="326" height="151" rx="16" fill="#ef5039"/><path fill="#f4e8c7" d="M14 36H316V141H14Z"/>
+<path stroke="#fff" stroke-width="6" fill="#242523" d="M50 48h29v27h27v29H79v27H50v-27H23V75h27Z"/>
+<path stroke="#232623" stroke-width="10" stroke-linecap="round" d="M131 104h18m19 0h18"/>
+<g fill="#b82e21" stroke="#292622" stroke-width="6"><circle cx="235" cy="100" r="21"/><circle cx="287" cy="78" r="21"/></g>
+<text x="128" y="25" fill="white" font-family="monospace" font-weight="bold">ADV  •  FC</text></svg></section>
+<section id="flash"><h2><i>01</i>烧录固件</h2><article>
+<p><strong>先备份设备数据。</strong>独立固件会覆盖原应用、分区表及部分数据区。SD 卡内容不受影响。恢复其他系统需刷回对应的完整固件。</p>
+<p>用 USB 数据线连接电脑，关闭串口监视器。在桌面 Chrome 或 Edge 中点击下方按钮，选择设备串口并按提示安装。完成前请保持连接。</p>
+<esp-web-install-button manifest="manifest.json"><button slot="activate">在线烧录</button><span slot="unsupported">当前浏览器不支持在线烧录，请使用下方手动方式。</span><span slot="not-allowed">请使用 HTTPS 打开本站。</span><a href="#manual">在线组件未加载？查看手动烧录</a></esp-web-install-button>
+<p>连接失败时关闭电源并拔线，按住 G0 接入 USB，松开后重新选择端口。</p>
+<details id="manual"><summary>手动烧录 · 合并镜像写入 0x0</summary>
+下载 <a href="adv-fc-gmt028-05-full.bin" download>完整镜像</a>，在下载目录运行以下命令。用实际串口替换 PORT，Windows 可将 python3 换成 py。
+<pre>python3 -m pip install esptool==4.5.1
+python3 -m esptool --chip esp32s3 --port PORT --baud 115200 write_flash 0x0 adv-fc-gmt028-05-full.bin</pre>
+镜像包含引导程序、分区表、boot_app0 及应用。请勿作为 Launcher 应用安装。</details>
+<details><summary>七针屏接线 · GMT028-05 V1.1</summary>断电后核对 EXT14 引脚。SCK、SDA、RST、DC、CS 分别连接 GPIO 40、14、6、4、5，GND 共地，GPIO13 留空。VCC 请按实际模块规格供电，未确认稳压电路前请勿直连 5V。源码包内 docs/gmt028-05.md 提供完整接线说明。</details>
+</article></section>
+<section id="sd"><h2><i>02</i>准备 SD 卡</h2><article>
+<p>先备份再将 microSD 卡格式化为 <b>FAT32</b>。在根目录创建 <code>roms/nes</code>，下载并放入以下文件。</p>
+<a class="file" href="adv-test.nes" download>彩条与声音测试 <small>adv-test.nes ↓</small></a>
+<a class="file" href="mario.nes" download>超级玛丽 <small>mario.nes ↓</small></a>
+<pre>/roms/nes/adv-test.nes
+/roms/nes/mario.nes</pre>
+<p>安全弹出，关机插卡后开机。只扫描该目录，最多显示 128 个文件。请使用解压后的 iNES 文件，部分 Mapper 和 NES 2.0 不受支持。</p>
+</article></section>
+<section><h2><i>03</i>启动与操作</h2><article>
+<p><kbd>W / S</kbd> 选游戏，<kbd>Enter</kbd> 启动，<kbd>R</kbd> 重扫。每次启动都会复制 ROM 到 Flash，请等待进度完成。</p>
+<p>先运行 adv-test.nes。外屏应显示黑、红、绿、蓝竖条。按住 J，黑条变白并发声，松开后恢复。长按 Go 一秒返回列表，再选 mario.nes。</p>
+<p><kbd>WASD</kbd> 方向　<kbd>J</kbd> A　<kbd>K</kbd> B　<kbd>Enter</kbd> 开始　<kbd>空格</kbd> 选择</p>
+<p><kbd>- / =</kbd> 音量　<kbd>[ / ]</kbd> 内屏亮度。七针外屏不支持背光调节。</p>
+长按 Go 一秒会尝试保存 SRAM 并重启。电池存档按文件名保存在 <code>/nes_saves/</code>，请避免重名，写入时勿断电。当前版本尚未完成实机验证。
+</article></section></main>
+<footer>adv-fc-gmt028-05 <a href="README.md" download>离线指南</a><a href="SHA256SUMS.txt">SHA-256</a><a href="source.zip">源码与许可</a></footer>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 </html>

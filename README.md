@@ -1,43 +1,39 @@
-# 小纸 Pico · 资源站
+# Cardputer ADV · FC / NES 固件指南
 
-静态站：浏览器刷固件、下载字体和锁屏壁纸、本地解析 TXT / EPUB。
+[在线烧录与下载](https://somnus13.github.io/) · adv-fc-gmt028-05 · 2026-12-18
 
-```
-index.html          概览
-flash.html          ESP Web Tools 刷写
-fonts.html          字体预览与下载
-fonts.md            字体目录：名称、预览、下载地址
-wallpapers.html     Aura 锁屏图
-wallpaper.md        壁纸目录：名称、预览、下载地址
-books.html          书籍解析
-firmware/           bootloader / 分区表 / 应用 / 内置字体
-assets/fonts/       TTF 与预览子集
-assets/wallpapers/  六张壁纸
-```
+适用于 ESP32-S3、8 MB Flash 的 Cardputer ADV 和 GMT028-05 V1.1 七针 ILI9341 外屏。断电后按接线说明核对供电和引脚。外屏横向 320×240，游戏居中显示，左右各留 32 像素。GPIO13 留空。
 
-资源目录是普通 Markdown，页面和以后的设备都读同一份。字段：`name` / `file` / `size` / `preview` / `download`。地址相对站点根，例如 `assets/fonts/霞鹜文楷.preview.woff2`。
+## 烧录
 
-重新生成目录和字体预览子集：
+先备份设备数据。独立固件会替换应用和分区表，覆盖部分数据区，不支持 OTA 或 Launcher 单应用安装。烧录不会修改 SD 卡。恢复其他固件时请刷回对应的完整镜像。
 
-```
-python3 tools/build_font_catalog.py
+1. 使用 USB 数据线连接电脑，关闭串口监视器。在桌面 Chrome 或 Edge 打开上方网站，点击在线烧录，选择设备串口，按提示安装。等待完成后重启。
+2. 若无法连接，关闭电源，拔下 USB，按住 G0 再接入 USB，松开后重新选端口。
+3. 也可下载合并镜像，在下载目录运行下列命令。将 PORT 替换为实际串口，如 COM5 或 /dev/cu.usbmodem101。Windows 可用 py 替换 python3。
+
+```sh
+python3 -m pip install esptool==4.5.1
+python3 -m esptool --chip esp32s3 --port PORT --baud 115200 write_flash 0x0 adv-fc-gmt028-05-full.bin
 ```
 
-本地预览：
+合并镜像从 0x0 写入一次，包含引导程序、分区表、boot_app0 和应用。源码构建请在解压后的项目根目录执行 `pio run -d firmware/fc -e adv-fc-gmt028-05`，追加 `-t upload` 可直接烧录。
 
-```
-python3 -m http.server 4173
-```
+## SD 卡与示例
 
-打开 <http://127.0.0.1:4173>。不要直接用文件协议打开，Web Serial 和固件 HEAD 检查会失败。
+备份后将 microSD 卡格式化为 FAT32。在根目录创建 roms，再在其中创建 nes。下载 [彩条测试](https://somnus13.github.io/adv-test.nes) 和 [超级玛丽](https://somnus13.github.io/mario.nes)，按以下路径保存，安全弹出后关机插卡。
 
-从 pico-reader 一键编译、更新固件产物并发布：
-
-```
-../pico-reader/tools/publish_github_pages.sh
+```text
+/roms/nes/adv-test.nes
+/roms/nes/mario.nes
 ```
 
-发布脚本会在应用固件内容变化时更新 `firmware/release.json`，
-提交并推送 `main`，然后等待 GitHub Pages 上的固件哈希通过验收。
+仅扫描该目录，最多显示 128 个文件。请解压为兼容的 iNES 文件，不支持 ZIP、NES 2.0 或所有 Mapper。建议用简短且唯一的英文文件名。电池存档按文件名保存在 /nes_saves/，不支持即时存档，写入期间请勿断电。
 
-刷写需要 Chrome 或 Edge，USB 连小纸 Pico（VID 303A / PID 1001）。
+## 开始游戏
+
+- 列表中用 W / S 上下选择，R 重扫，Enter 启动。每次加载都会复制 ROM 到 Flash，请等待完成。
+- 先运行 adv-test.nes。外屏应显示黑、红、绿、蓝竖条。按住 J，黑条变白并发声，松开后恢复并静音。
+- WASD 控制方向，J 对应 A，K 对应 B，Enter 开始，空格选择。用 - / = 调音量，[ / ] 调内屏亮度。七针屏没有背光控制脚。
+- 长按 Go 一秒，尝试保存 SRAM 并重启返回列表。选择 mario.nes，进入标题画面后按 Enter。
+- 列表为空时检查卡格式、目录及扩展名。外屏白屏时先断电核对接线、供电和屏幕型号。已完成编译及主机测试，实机兼容性仍需验证。
